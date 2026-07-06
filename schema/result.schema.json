@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/czlonkowski/n8n-validation-benchmark/main/schema/result.schema.json",
+  "title": "Benchmark result snapshot",
+  "description": "One published benchmark run: a version-pinning header plus one classified result per (fixture, endpoint) pair. Classification rules are defined in docs/METHODOLOGY.md.",
+  "type": "object",
+  "required": ["header", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "header": {
+      "type": "object",
+      "required": ["run_date", "benchmark_commit", "n8n_version", "targets"],
+      "additionalProperties": false,
+      "properties": {
+        "run_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "benchmark_commit": {
+          "type": "string",
+          "description": "Commit SHA of this repository the run used (fixtures, schemas, harness, methodology)."
+        },
+        "n8n_version": {
+          "type": "string",
+          "description": "The n8n release used as ground truth for fixture validity."
+        },
+        "notes": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "server", "server_version", "validation_tool", "transport"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Short handle referenced by results, e.g. 'n8n-mcp' or 'official'."
+              },
+              "server": {
+                "type": "string",
+                "description": "Human-readable server name."
+              },
+              "server_version": {
+                "type": "string"
+              },
+              "instance_n8n_version": {
+                "type": "string",
+                "description": "n8n version of the backing instance, when it differs from header.n8n_version."
+              },
+              "validation_tool": {
+                "type": "string",
+                "description": "The MCP tool invoked, e.g. 'validate_workflow'."
+              },
+              "transport": {
+                "enum": ["stdio", "http"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fixture_id", "fixture_kind", "target_id", "classification"],
+        "additionalProperties": false,
+        "properties": {
+          "fixture_id": {
+            "type": "string"
+          },
+          "fixture_kind": {
+            "enum": ["probe", "control"]
+          },
+          "target_id": {
+            "type": "string",
+            "description": "Must match a header.targets[].id."
+          },
+          "classification": {
+            "enum": ["caught", "warned", "silently-passed", "passed", "wrongly-rejected", "error"],
+            "description": "Probes: caught | warned | silently-passed | error. Controls: passed | warned | wrongly-rejected | error."
+          },
+          "valid": {
+            "type": ["boolean", "null"],
+            "description": "The raw valid flag returned by the tool; null when classification is 'error'."
+          },
+          "errors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "warnings": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "latency_ms": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Adjudication notes, e.g. a valid:false whose diagnostics do not identify the seeded defect."
+          },
+          "raw": {
+            "description": "Verbatim tool response, for audit without re-running."
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "fixture_kind": { "const": "probe" } }, "required": ["fixture_kind"] },
+            "then": { "properties": { "classification": { "enum": ["caught", "warned", "silently-passed", "error"] } } }
+          },
+          {
+            "if": { "properties": { "fixture_kind": { "const": "control" } }, "required": ["fixture_kind"] },
+            "then": { "properties": { "classification": { "enum": ["passed", "warned", "wrongly-rejected", "error"] } } }
+          }
+        ]
+      }
+    }
+  }
+}

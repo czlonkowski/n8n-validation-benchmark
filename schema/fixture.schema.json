@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/czlonkowski/n8n-validation-benchmark/main/schema/fixture.schema.json",
+  "title": "Benchmark fixture",
+  "description": "Envelope around one raw n8n workflow: an invalid 'probe' with exactly one seeded defect, or a valid 'control'. See fixtures/README.md for authoring rules.",
+  "type": "object",
+  "required": ["id", "kind", "title", "description", "workflow"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable, human-readable ID. Equals the filename without .json; prefix must match kind.",
+      "pattern": "^(probe|control)-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": ["probe", "control"],
+      "description": "probe = invalid workflow with one seeded defect; control = valid workflow the pinned n8n release accepts and runs."
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string"
+    },
+    "defect": {
+      "type": "object",
+      "description": "The single seeded defect. Required for probes; forbidden for controls.",
+      "required": ["class", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "enum": [
+            "unknown-node-type",
+            "invalid-type-version",
+            "missing-required-field",
+            "duplicate-node-name",
+            "missing-required-subnode",
+            "expression-syntax",
+            "graph-structure",
+            "other"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "description": "What exactly is broken, specific enough to adjudicate whether a diagnostic identifies it."
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "type": "string",
+              "description": "Name of the defective node, if the defect is node-scoped."
+            },
+            "field": {
+              "type": "string",
+              "description": "Parameter path within the node, if the defect is field-scoped."
+            }
+          }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "description": "Raw n8n workflow JSON, sent to the validator verbatim.",
+      "required": ["nodes", "connections"],
+      "properties": {
+        "nodes": {
+          "type": "array"
+        },
+        "connections": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "probe" } }, "required": ["kind"] },
+      "then": {
+        "required": ["defect"],
+        "properties": { "id": { "pattern": "^probe-" } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "control" } }, "required": ["kind"] },
+      "then": {
+        "not": { "required": ["defect"] },
+        "properties": { "id": { "pattern": "^control-" } }
+      }
+    }
+  ]
+}
