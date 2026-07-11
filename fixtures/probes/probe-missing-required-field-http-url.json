@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "probe-missing-required-field-http-url",
+  "kind": "probe",
+  "title": "HTTP Request without url",
+  "description": "An HTTP Request node at the current typeVersion with no 'url' parameter. The node cannot execute without a URL; everything else about the workflow is valid.",
+  "defect": {
+    "class": "missing-required-field",
+    "detail": "Node 'HTTP Request' has no 'url' parameter, which n8n-nodes-base.httpRequest requires to execute.",
+    "location": { "node": "HTTP Request", "field": "url" }
+  },
+  "workflow": {
+    "name": "probe-missing-required-field-http-url",
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 0],
+        "parameters": {}
+      },
+      {
+        "id": "http-request-1",
+        "name": "HTTP Request",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.4,
+        "position": [220, 0],
+        "parameters": {
+          "method": "GET",
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            { "node": "HTTP Request", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}
