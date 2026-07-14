@@ -11,6 +11,7 @@
   },
   "workflow": {
     "name": "probe-impossible-typeversion",
+    "settings": {},
     "nodes": [
       {
         "id": "manual-trigger-1",

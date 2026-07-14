@@ -6,6 +6,7 @@
   "description": "The second valid flow from the v1 control spec: a webhook in responseNode mode, a Set node, and a Respond to Webhook node. Core nodes only, current typeVersions, coherent connection graph.",
   "workflow": {
     "name": "control-webhook-respond",
+    "settings": {},
     "nodes": [
       {
         "id": "webhook-1",

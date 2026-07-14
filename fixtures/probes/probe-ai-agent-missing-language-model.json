@@ -11,6 +11,7 @@
   },
   "workflow": {
     "name": "probe-ai-agent-missing-language-model",
+    "settings": {},
     "nodes": [
       {
         "id": "chat-trigger-1",

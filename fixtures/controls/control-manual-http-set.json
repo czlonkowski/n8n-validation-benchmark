@@ -6,6 +6,7 @@
   "description": "A straightforwardly valid linear flow from the v1 control spec: manual trigger fetches a URL, then a Set node shapes the result. Core nodes only, current typeVersions, all required fields set.",
   "workflow": {
     "name": "control-manual-http-set",
+    "settings": {},
     "nodes": [
       {
         "id": "manual-trigger-1",
