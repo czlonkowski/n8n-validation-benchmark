@@ -46,6 +46,6 @@ The five seed probes originate from the [July 2026 competitive analysis](https:/
 
 ## v1 controls
 
-At least one control is required for v1; more are welcome. A control must be a straightforwardly valid workflow built from core (`n8n-nodes-base`) nodes at current typeVersions, with all required fields set and a coherent connection graph. Good candidates: manual trigger → HTTP request → set; webhook → set → respond-to-webhook.
+At least one control is required for v1; more are welcome. A control must be a straightforwardly valid workflow built from core (`n8n-nodes-base`) nodes at current typeVersions, with all required fields set and a coherent connection graph. "Current typeVersion" means the latest typeVersion the **pinned ground-truth n8n release** ships for that node — not whatever was current when the fixture was authored. When a release bump changes a node's current typeVersion, controls are updated and the change recorded, per the ground-truth rule in [`../docs/METHODOLOGY.md`](../docs/METHODOLOGY.md). Good candidates: manual trigger → HTTP request → set; webhook → set → respond-to-webhook.
 
 Controls double as the false-alarm corpus: a validator wrongly rejecting any of them is scored, not excused. See [`../docs/METHODOLOGY.md`](../docs/METHODOLOGY.md).

@@ -32,7 +32,7 @@
         "id": "set-fields-1",
         "name": "Set Fields",
         "type": "n8n-nodes-base.set",
-        "typeVersion": 3.4,
+        "typeVersion": 3.5,
         "position": [440, 0],
         "parameters": {
           "assignments": {

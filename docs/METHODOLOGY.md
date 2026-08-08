@@ -25,7 +25,11 @@ That makes the flag's honesty load-bearing in both directions:
 Validity is defined by **n8n itself**, at the release pinned in the snapshot header — not by either validator under test:
 
 - A **control** is valid iff the pinned n8n release imports it and executes it without error.
-- A **probe** is invalid iff the pinned n8n release rejects it, or cannot execute it as intended, on account of the seeded defect.
+- A **probe** is invalid iff the pinned n8n release rejects it, or cannot execute it as intended, on account of the seeded defect. "Cannot execute as intended" means the release accepts the import but execution errors, or a node the workflow's structure implies should run is silently skipped.
+
+### Ground-truth environment
+
+Ground truth is established empirically, once per snapshot, against a clean instance of the pinned n8n release: every fixture is imported through n8n's public REST API (`POST /api/v1/workflows`), and controls are additionally executed. This verification run happens **with outbound network access** — controls may perform real network calls (for example, an HTTP request to a stable public URL), so a transient network failure during verification means re-run, not reclassification. The evidence (HTTP status, error body, execution outcome) is recorded in the snapshot, so the ground-truth determination can be audited without re-running. The ground-truth run is separate from benchmark runs against validators, which remain validation-only and idempotent; fixtures themselves stay pure JSON with no runtime dependency on a live instance.
 
 When an n8n release changes the status of a fixture (for example, a node gains a new typeVersion), the fixture is updated or retired and the change is recorded — fixtures are versioned with the repository, and every snapshot pins the repository commit it ran from.
 

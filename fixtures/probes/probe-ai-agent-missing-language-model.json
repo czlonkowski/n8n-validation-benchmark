@@ -19,7 +19,7 @@
         "type": "@n8n/n8n-nodes-langchain.chatTrigger",
         "typeVersion": 1.4,
         "position": [0, 0],
-        "webhookId": "benchmark-chat-trigger",
+        "webhookId": "39bbdecd-cf70-41ed-8286-dd6347bcc383",
         "parameters": {
           "options": {}
         }
