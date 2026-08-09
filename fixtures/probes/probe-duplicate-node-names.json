@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "probe-duplicate-node-names",
+  "kind": "probe",
+  "title": "Duplicate node names",
+  "description": "Two Set nodes share the name 'Set Fields'. Node names are the keys of the connection graph, so duplicates make connections ambiguous; n8n's editor never produces this state, and n8n rejects the workflow at import (verified empirically on n8n 2.33.7: POST /api/v1/workflows returns HTTP 400, code 'duplicate_node_name'). The trailing No Op keeps every node name referenced in the connection graph, so no name reads as orphaned — each duplicate is individually well-configured, and the name collision is the only seeded defect.",
+  "defect": {
+    "class": "duplicate-node-name",
+    "detail": "Two nodes (ids 'set-fields-1' and 'set-fields-2') share the name 'Set Fields'.",
+    "location": { "node": "Set Fields" }
+  },
+  "workflow": {
+    "name": "probe-duplicate-node-names",
+    "settings": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 0],
+        "parameters": {}
+      },
+      {
+        "id": "set-fields-1",
+        "name": "Set Fields",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [220, 0],
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "assignment-1",
+                "name": "status",
+                "value": "ok",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "set-fields-2",
+        "name": "Set Fields",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [220, 200],
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "assignment-2",
+                "name": "source",
+                "value": "benchmark",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "no-op-1",
+        "name": "Done",
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [440, 0],
+        "parameters": {}
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            { "node": "Set Fields", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Set Fields": {
+        "main": [
+          [
+            { "node": "Done", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}

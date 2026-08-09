@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "control-manual-http-set",
+  "kind": "control",
+  "title": "Manual trigger, HTTP request, set",
+  "description": "A straightforwardly valid linear flow from the v1 control spec: manual trigger fetches a URL, then a Set node shapes the result. Core nodes only, current typeVersions, all required fields set.",
+  "workflow": {
+    "name": "control-manual-http-set",
+    "settings": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 0],
+        "parameters": {}
+      },
+      {
+        "id": "http-request-1",
+        "name": "HTTP Request",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.4,
+        "position": [220, 0],
+        "parameters": {
+          "method": "GET",
+          "url": "https://example.com/",
+          "options": {}
+        }
+      },
+      {
+        "id": "set-fields-1",
+        "name": "Set Fields",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [440, 0],
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "assignment-1",
+                "name": "status",
+                "value": "fetched",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            { "node": "HTTP Request", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            { "node": "Set Fields", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "probe-ai-agent-missing-language-model",
+  "kind": "probe",
+  "title": "AI Agent without a language model",
+  "description": "A chat-triggered AI Agent with no ai_languageModel connection. The agent node requires a connected chat model to run; the main connection from the chat trigger is present and correct, so the missing subnode is the only seeded defect.",
+  "defect": {
+    "class": "missing-required-subnode",
+    "detail": "Node 'AI Agent' (@n8n/n8n-nodes-langchain.agent) has no incoming ai_languageModel connection, which the agent requires to execute.",
+    "location": { "node": "AI Agent" }
+  },
+  "workflow": {
+    "name": "probe-ai-agent-missing-language-model",
+    "settings": {},
+    "nodes": [
+      {
+        "id": "chat-trigger-1",
+        "name": "When chat message received",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "typeVersion": 1.4,
+        "position": [0, 0],
+        "webhookId": "39bbdecd-cf70-41ed-8286-dd6347bcc383",
+        "parameters": {
+          "options": {}
+        }
+      },
+      {
+        "id": "ai-agent-1",
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [220, 0],
+        "parameters": {
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "When chat message received": {
+        "main": [
+          [
+            { "node": "AI Agent", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}

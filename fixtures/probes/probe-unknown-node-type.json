@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "probe-unknown-node-type",
+  "kind": "probe",
+  "title": "Unknown node type",
+  "description": "A minimal workflow whose only action node has type 'totallyMadeUpNode', which exists in no installed package. Per the v1 spec, the type string is bare (no package prefix), exactly as an agent hallucinating a node would emit it.",
+  "defect": {
+    "class": "unknown-node-type",
+    "detail": "Node 'Fetch Data' has type 'totallyMadeUpNode', which no installed package provides.",
+    "location": { "node": "Fetch Data" }
+  },
+  "workflow": {
+    "name": "probe-unknown-node-type",
+    "settings": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 0],
+        "parameters": {}
+      },
+      {
+        "id": "fetch-data-1",
+        "name": "Fetch Data",
+        "type": "totallyMadeUpNode",
+        "typeVersion": 1,
+        "position": [220, 0],
+        "parameters": {}
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            { "node": "Fetch Data", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/fixture.schema.json",
+  "id": "probe-impossible-typeversion",
+  "kind": "probe",
+  "title": "Impossible typeVersion",
+  "description": "An otherwise fully valid HTTP Request node declares typeVersion 99, far beyond any version n8n has shipped. All required fields are set, so the version is the only seeded defect.",
+  "defect": {
+    "class": "invalid-type-version",
+    "detail": "Node 'HTTP Request' declares typeVersion 99; n8n-nodes-base.httpRequest tops out at 4.x.",
+    "location": { "node": "HTTP Request", "field": "typeVersion" }
+  },
+  "workflow": {
+    "name": "probe-impossible-typeversion",
+    "settings": {},
+    "nodes": [
+      {
+        "id": "manual-trigger-1",
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 0],
+        "parameters": {}
+      },
+      {
+        "id": "http-request-1",
+        "name": "HTTP Request",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 99,
+        "position": [220, 0],
+        "parameters": {
+          "method": "GET",
+          "url": "https://example.com/",
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "Manual Trigger": {
+        "main": [
+          [
+            { "node": "HTTP Request", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+}
