@@ -83,14 +83,14 @@
       "if": { "properties": { "kind": { "const": "probe" } }, "required": ["kind"] },
       "then": {
         "required": ["defect"],
-        "properties": { "id": { "pattern": "^probe-" } }
+        "properties": { "id": { "type": "string", "pattern": "^probe-" } }
       }
     },
     {
       "if": { "properties": { "kind": { "const": "control" } }, "required": ["kind"] },
       "then": {
         "not": { "required": ["defect"] },
-        "properties": { "id": { "pattern": "^control-" } }
+        "properties": { "id": { "type": "string", "pattern": "^control-" } }
       }
     }
   ]

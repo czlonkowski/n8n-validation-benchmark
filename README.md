@@ -36,6 +36,17 @@ A validator that rubber-stamps broken workflows silently fails agent loops that 
 
 Fixture contributions must validate against `schema/fixture.schema.json` and follow the specs in [`fixtures/README.md`](fixtures/README.md). Methodology disagreements are welcome as issues — the scoring rules are meant to be argued with before the first snapshot is published, not after.
 
+Before opening a fixture pull request, install Node.js 22 and run:
+
+```bash
+npm ci
+npm run check
+```
+
+The same check runs on every pull request and push to `main`. It validates the
+JSON Schema plus the invariants a schema cannot see: each fixture ID must equal
+its filename, and its `kind` must match the `probes/` or `controls/` directory.
+
 ## Trademark note
 
 n8n is a trademark of n8n GmbH. This is an independent project, not affiliated with, sponsored by, or endorsed by n8n GmbH; the name is used descriptively to identify the software the benchmark targets.

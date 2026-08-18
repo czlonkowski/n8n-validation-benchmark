@@ -1,0 +1,18 @@
+{
+  "name": "n8n-validation-benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mechanical validation for n8n validation benchmark fixtures",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "npm run test && npm run validate:fixtures",
+    "test": "node --test",
+    "validate:fixtures": "node scripts/validate-fixtures.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}
